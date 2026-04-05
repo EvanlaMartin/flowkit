@@ -13,16 +13,36 @@ Create a reusable voice template for consistent narration across all scenes.
 
 ### Step 1: Create Voice Template
 
+**IMPORTANT:** Always use the **standard base transcript** for ALL templates.
+This ensures `ref_text` is always known — no need to extract/transcribe later.
+
+**Base transcript (English):**
+> The Strait of Hormuz, the narrowest point only thirty-three kilometers wide. Twenty percent of the world's oil passes through here every day.
+
+**When user specifies a language**, translate the base transcript to their language before creating the template:
+
+- Vietnamese → `"Eo biển Hormuz, nơi hẹp nhất chỉ ba mươi ba ki-lô-mét. Hai mươi phần trăm lượng dầu thế giới đi qua đây mỗi ngày."`
+- Japanese → `"ホルムズ海峡、最も狭い地点はわずか三十三キロメートル。世界の石油の二十パーセントが毎日ここを通過する。"`
+- Korean → `"호르무즈 해협, 가장 좁은 지점은 겨우 삼십삼 킬로미터. 세계 석유의 이십 퍼센트가 매일 이곳을 통과합니다."`
+- (Any other language: translate the base transcript yourself)
+
 ```bash
+# Example: Vietnamese template
 curl -X POST http://127.0.0.1:8100/api/tts/templates \
   -H "Content-Type: application/json" \
   -d '{
     "name": "narrator_male_vn",
-    "text": "Sample text in your target language. Make it 2-3 sentences for best results.",
+    "text": "Eo biển Hormuz, nơi hẹp nhất chỉ ba mươi ba ki-lô-mét. Hai mươi phần trăm lượng dầu thế giới đi qua đây mỗi ngày.",
     "instruct": "male, moderate pitch, young adult",
     "speed": 1.0
   }'
 ```
+
+The `text` field serves dual purpose:
+1. **During template creation:** OmniVoice speaks this text to generate the template WAV
+2. **During scene narration:** Used as `ref_text` for voice cloning (phoneme alignment)
+
+Same base transcript across all templates → `ref_text` is always known → consistent voice cloning without transcript extraction.
 
 ### Step 2: Listen & Verify
 
