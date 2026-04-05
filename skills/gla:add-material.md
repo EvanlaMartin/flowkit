@@ -21,9 +21,16 @@ The `scene_prefix` is baked into each scene's `prompt` field when the scene is c
 | `realistic` | Photorealistic | RAW photography, Canon EOS R5, natural light |
 | `3d_pixar` | 3D Pixar | Pixar/Disney 3D animation, studio rendering |
 | `anime` | Anime | Japanese anime cel-shaded, vibrant colors |
+| `ghibli` | Studio Ghibli | Hand-painted watercolor backgrounds, Miyazaki aesthetic, magical realism |
 | `stop_motion` | Felt & Wood Stop Motion | Handcrafted felt/wood puppets, miniature sets (Laika/Wes Anderson) |
 | `minecraft` | Minecraft | Blocky voxel style, pixel textures, cubic world |
 | `oil_painting` | Oil Painting | Classical oil painting, visible brushstrokes, canvas texture |
+| `watercolor` | Watercolor | Soft wet brushwork, translucent washes, ink outlines |
+| `comic_book` | Comic Book | Bold ink outlines, flat colors, halftone shading (Marvel/DC) |
+| `cyberpunk` | Cyberpunk | Neon-lit dark urban, holographic, Blade Runner aesthetic |
+| `claymation` | Claymation | Clay puppets with fingerprint textures (Wallace & Gromit/Aardman) |
+| `lego` | LEGO | Minifigure characters, brick-built worlds, ABS plastic |
+| `retro_vhs` | Retro VHS | 1980s analog VHS, scan lines, CRT curvature, warm grain |
 
 ---
 
